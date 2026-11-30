@@ -80,7 +80,7 @@ export default function CvPage() {
           <p className="eyebrow ink-load d1">Βιογραφικό</p>
           <h1 className="ink-load d2">Πέτρος Κεχαγιάς</h1>
           <p className="lead ink-load d2">
-            Ψυχολόγος Α.Π.Θ. · MSc Γνωστικής Ψυχολογίας και Νευροψυχολογίας · Υποψήφιος Διδάκτωρ Ιατρικής Α.Π.Θ.
+            MSc Ψυχολόγος, Νευροψυχολόγος, Ψυχοθεραπευτής, Εκπαιδευτής &amp; Επόπτης
           </p>
         </div>
         <div className="stack" style={{ gap: 32 }}>
