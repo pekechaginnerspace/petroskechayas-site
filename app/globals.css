@@ -1,0 +1,1134 @@
+/* ─── Παλέτα «Ινδικό» ─────────────────────────────────── */
+:root {
+  --bg: #f4f3ef;
+  --alt: #e2e7ee;
+  --panel: #faf9f6;
+  --line: #c3ccd8;
+  --text: #18233a;
+  --soft: #3e4a60;
+  --muted: #515c74;
+  --accent: #2d4a7c;
+  --on-accent: #ffffff;
+  --deep: #1d2c47;
+  --on-deep: #eef1f6;
+  --on-deep-soft: #b9c4d6;
+  --on-deep-accent: #a9c0e6;
+  --glow: #9fb3d4;
+  --vermilion: #b0392b;
+
+  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --max: 1280px;
+  --gutter: clamp(20px, 4vw, 40px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 300;
+  margin: 0;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(40px, 5.2vw, 64px);
+}
+
+h2 {
+  font-size: clamp(32px, 3.6vw, 44px);
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 20;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 10px 16px;
+}
+.skip:focus {
+  left: 8px;
+}
+
+/* ─── Διάταξη ─────────────────────────────────────────── */
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.band-alt {
+  background: var(--alt);
+}
+
+.band-deep {
+  background: var(--deep);
+  color: var(--on-deep);
+}
+
+.eyebrow {
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.soft {
+  color: var(--soft);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.lead {
+  font-size: 21px;
+  color: var(--soft);
+}
+
+.serif {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+/* ─── Υφή ριζόχαρτου ──────────────────────────────────── */
+.washi {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background-image: url(/washi.png);
+  background-size: 400px 400px;
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+}
+
+/* ─── Header ──────────────────────────────────────────── */
+.site-header {
+  position: relative;
+  z-index: 10;
+  padding-top: 32px;
+  padding-bottom: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.seal {
+  width: 38px;
+  height: 38px;
+  background: var(--accent);
+  color: var(--on-accent);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 13px;
+  line-height: 1.05;
+  font-weight: 400;
+  border-radius: 3px;
+  transform: rotate(-2deg);
+  flex: none;
+}
+
+.seal.small {
+  width: 30px;
+  height: 30px;
+  font-size: 11px;
+  border-radius: 2px;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.site-nav a {
+  padding: 10px 0;
+}
+
+/* ─── Σύνδεσμοι: πινελιά που ζωγραφίζεται ─────────────── */
+.brush {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  padding-bottom: 3px;
+  transition: background-size 0.7s var(--ease);
+}
+.brush:hover,
+.brush:focus-visible,
+.brush[aria-current="page"] {
+  background-size: 100% 1px;
+}
+
+.link-accent {
+  color: var(--accent);
+  font-weight: 400;
+  align-self: flex-start;
+}
+
+/* ─── Κουμπιά & κάρτες που «σηκώνονται» ──────────────── */
+.lift {
+  position: relative;
+  transition:
+    transform 0.6s var(--ease),
+    box-shadow 0.6s var(--ease);
+}
+.lift:hover,
+.lift:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 60px -24px rgba(24, 35, 58, 0.28);
+  z-index: 2;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 36px;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* ─── Hero ────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  padding-top: clamp(64px, 9vw, 120px);
+  padding-bottom: clamp(96px, 11vw, 160px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 7vw, 96px);
+  min-height: 80vh;
+}
+
+.hero-text {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  max-width: 960px;
+  width: 100%;
+  align-self: flex-end;
+  position: relative;
+  z-index: 1;
+}
+
+.path {
+  background: var(--panel);
+  text-decoration: none;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.path-label {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.path-title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.path-go {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+/* ─── Καλλιγραφία ─────────────────────────────────────── */
+.kanji {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.kanji-meaning {
+  writing-mode: vertical-rl;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+  padding-top: 12px;
+}
+
+.kanji-char {
+  font-family: var(--font-brush), serif;
+  font-size: 148px;
+  line-height: 1;
+  color: var(--vermilion);
+  display: block;
+}
+
+.kanji.compact .kanji-char {
+  font-size: 112px;
+}
+
+.hero-kanji {
+  position: absolute;
+  right: var(--gutter);
+  top: 72px;
+  z-index: 0;
+}
+
+@media (max-width: 900px) {
+  .hero-kanji {
+    position: static;
+    align-self: flex-end;
+    margin-bottom: -40px;
+  }
+  .kanji-char,
+  .kanji.compact .kanji-char {
+    font-size: 96px;
+  }
+}
+
+/* ─── Ήσυχη ενότητα με κύκλο που αναπνέει ──────────────── */
+.quiet {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(140px, 16vw, 220px) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  text-align: center;
+}
+
+.quiet p.statement {
+  max-width: 640px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(26px, 2.8vw, 34px);
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+
+.quiet .cue {
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  position: relative;
+  z-index: 1;
+}
+
+.breath {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(520px, 110vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow) 0%, transparent 68%);
+  transform: translate(-50%, -50%);
+  opacity: 0.7;
+  pointer-events: none;
+  animation: breathe 10s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0% {
+    transform: translate(-50%, -50%) scale(0.86);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.86);
+    opacity: 0.45;
+  }
+}
+
+/* ─── Ενότητες ────────────────────────────────────────── */
+.section {
+  padding-top: clamp(96px, 11vw, 160px);
+  padding-bottom: clamp(96px, 11vw, 160px);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stack-lg {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: clamp(48px, 7vw, 96px);
+}
+
+.split.center {
+  align-items: center;
+}
+
+.split.end {
+  align-items: end;
+}
+
+/* Tabs υπηρεσιών */
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  min-height: 48px;
+  padding: 0 20px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 0.4s,
+    border-color 0.4s;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  font-weight: 500;
+}
+
+.tabpanel {
+  min-height: 260px;
+  animation: fadeSoft 0.7s var(--ease) both;
+}
+
+.tabpanel .panel-lead {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(22px, 2.3vw, 28px);
+  line-height: 1.45;
+}
+
+@keyframes fadeSoft {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Πορτραίτο / placeholder */
+.portrait {
+  aspect-ratio: 3 / 4;
+  max-width: 400px;
+  width: 100%;
+  background: var(--alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Λίστες με γραμμές */
+.lined {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--soft);
+}
+
+.lined li {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.cells > div {
+  background: var(--panel);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cells strong {
+  font-weight: 500;
+}
+
+.cells span {
+  color: var(--soft);
+  font-size: 16px;
+}
+
+@media (max-width: 520px) {
+  .facts dd {
+    font-size: 20px;
+  }
+  .cells {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Βήματα 一 二 三 */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 48px 40px;
+}
+
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid var(--on-deep-soft);
+  padding-top: 24px;
+}
+
+.steps .num {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 22px;
+  color: var(--on-deep-accent);
+}
+
+.steps strong {
+  font-weight: 400;
+  font-size: 21px;
+}
+
+.steps span.desc {
+  color: var(--on-deep-soft);
+}
+
+/* Σύνοψη υπηρεσίας */
+.facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  border-top: 1px solid var(--text);
+  padding-top: 28px;
+}
+
+.facts dt {
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 24px;
+}
+
+/* Συχνές ερωτήσεις */
+.faq {
+  max-width: 880px;
+}
+
+.faq details {
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+}
+
+.faq details:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--accent);
+  transition: transform 0.5s var(--ease);
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq details p {
+  margin-top: 14px;
+  color: var(--soft);
+}
+
+/* Επικοινωνία */
+.contact {
+  padding-top: clamp(120px, 14vw, 200px);
+  padding-bottom: clamp(96px, 11vw, 160px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  text-align: center;
+}
+
+.contact-enso {
+  width: 220px;
+  height: 220px;
+}
+
+.contact-lines {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  color: var(--soft);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+  padding-bottom: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Enso προόδου κάτω δεξιά */
+.enso-progress {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 76px;
+  height: 76px;
+  z-index: 30;
+  pointer-events: none;
+  -webkit-mask-image: conic-gradient(from -8deg, #000 var(--p, 30deg), transparent calc(var(--p, 30deg) + 4deg));
+  mask-image: conic-gradient(from -8deg, #000 var(--p, 30deg), transparent calc(var(--p, 30deg) + 4deg));
+}
+
+@media (max-width: 600px) {
+  .enso-progress {
+    width: 56px;
+    height: 56px;
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+/* ─── Κίνηση ──────────────────────────────────────────── */
+@property --sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+
+@keyframes sweep {
+  from {
+    --sweep: 0deg;
+  }
+  to {
+    --sweep: 360deg;
+  }
+}
+
+@keyframes inkIn {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0.2;
+    filter: blur(3px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Μελάνι που απλώνεται στο φόρτωμα */
+.ink-load {
+  animation: inkIn 1.2s var(--ease) both;
+}
+.ink-load.d1 {
+  animation-delay: 0.15s;
+}
+.ink-load.d2 {
+  animation-delay: 0.45s;
+}
+.ink-load.d3 {
+  animation-delay: 1s;
+}
+
+.kanji-write {
+  animation: write 2s cubic-bezier(0.5, 0.1, 0.3, 1) 0.7s both;
+}
+
+.enso-mask {
+  -webkit-mask-image: conic-gradient(from -8deg, #000 var(--sweep), transparent calc(var(--sweep) + 6deg));
+  mask-image: conic-gradient(from -8deg, #000 var(--sweep), transparent calc(var(--sweep) + 6deg));
+}
+
+/* Μελάνι που απλώνεται στο scroll (όπου υποστηρίζεται) */
+@supports (animation-timeline: view()) {
+  .ink {
+    animation: inkIn linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 28%;
+  }
+  .enso-mask {
+    animation: sweep linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 55%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ink,
+  .ink-load,
+  .kanji-write,
+  .enso-mask,
+  .breath,
+  .tabpanel {
+    animation: none !important;
+  }
+  .enso-mask {
+    --sweep: 360deg;
+  }
+  .lift,
+  .brush,
+  .tab {
+    transition: none;
+  }
+}
+
+/* ─── Άρθρα ───────────────────────────────────────────── */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.article-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.article-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.article-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  grid-template-areas:
+    "meta meta"
+    "title excerpt";
+  gap: 8px 48px;
+  padding: 28px 0;
+  text-decoration: none;
+  transition: padding 0.6s var(--ease), background-color 0.6s var(--ease);
+}
+
+.article-row:hover,
+.article-row:focus-visible {
+  padding-left: 16px;
+  padding-right: 16px;
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+}
+
+.article-meta {
+  grid-area: meta;
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.article-title {
+  grid-area: title;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(21px, 2vw, 25px);
+  line-height: 1.3;
+}
+
+.article-excerpt {
+  grid-area: excerpt;
+  color: var(--soft);
+  font-size: 16px;
+}
+
+@media (max-width: 760px) {
+  .article-row {
+    grid-template-columns: 1fr;
+    grid-template-areas: "meta" "title" "excerpt";
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  text-decoration: none;
+  font-size: 15px;
+  transition: border-color 0.4s, color 0.4s;
+}
+
+.chip:hover,
+.chip:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.videos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 32px;
+}
+
+.video {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--on-deep);
+}
+
+.video img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  filter: grayscale(0.35);
+  transition: filter 0.6s var(--ease);
+}
+
+.video:hover img {
+  filter: none;
+}
+
+.video span:first-of-type {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.video-go {
+  font-size: 14px;
+  color: var(--on-deep-accent);
+}
+
+/* Κείμενο άρθρου */
+.prose-wrap {
+  max-width: calc(760px + 2 * var(--gutter));
+}
+
+.prose {
+  font-size: 19px;
+  line-height: 1.85;
+  color: var(--text);
+}
+
+.prose > * + * {
+  margin-top: 1.1em;
+}
+
+.prose h3 {
+  font-size: 26px;
+  margin-top: 2em;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+
+.prose li + li {
+  margin-top: 0.6em;
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+.prose strong {
+  font-weight: 500;
+}
+
+.prose blockquote {
+  margin-left: 0;
+  padding-left: 24px;
+  border-left: 2px solid var(--vermilion);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 22px;
+}
+
+.help-box {
+  margin-bottom: 48px;
+  padding: 24px 28px;
+  background: var(--alt);
+  border-left: 3px solid var(--vermilion);
+  font-size: 17px;
+}
+
+.help-box a {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.article-foot {
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+/* ─── Σελίδες υπηρεσιών ───────────────────────────────── */
+.offers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.offers li {
+  background: var(--bg);
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.offers h3 {
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.offers p {
+  font-size: 16px;
+}
+
+.offer-note {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 13px !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.credentials {
+  margin: 0;
+  padding: 32px 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(185, 196, 214, 0.35);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px 40px;
+  color: var(--on-deep-soft);
+  font-size: 15px;
+}
+
+/* ─── Επικοινωνία ─────────────────────────────────────── */
+.enso-meaning {
+  max-width: 460px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 17px;
+  margin-top: -12px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px 40px;
+  width: 100%;
+  max-width: 1000px;
+  margin-top: 24px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  font-size: 16px;
+}
+
+.contact-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.contact-label {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Footer */
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.footer-links a {
+  padding: 6px 0;
+}
