@@ -8,9 +8,15 @@ import { featured, pick } from "@/lib/articles";
 import { site } from "@/lib/site";
 
 const steps = [
-  { title: "Ένα πρώτο τηλεφώνημα", text: "Λίγα λεπτά για να δούμε τι χρειάζεσαι." },
-  { title: "Η πρώτη συνάντηση", text: "Γνωριζόμαστε και ορίζουμε μαζί την κατεύθυνση." },
-  { title: "Η πορεία", text: "Με τον ρυθμό που ταιριάζει σε σένα, στο γραφείο ή online." },
+  { title: "Η πρώτη επαφή", text: "Στην πρώτη συνεδρία θα κατανοήσουμε τι χρειάζεσαι." },
+  {
+    title: "Η πορεία",
+    text: "Όσο δύσκολο κι είναι αυτό που σε φέρνει εδώ, θα έχουμε στον νου μας και το προς τα πού θα ήθελες να κινηθείς.",
+  },
+  {
+    title: "Η ολοκλήρωση",
+    text: "Η ολοκλήρωση του κύκλου συνεδριών έρχεται όταν εμπεδώνεται η αυτοπεποίθηση και η ανθεκτικότητα.",
+  },
 ];
 
 const credentials = [
@@ -48,12 +54,12 @@ export default function Home() {
         <Kanji char="息" meaning="ΙΚΙ · ΑΝΑΣΑ" label="ανάσα" className="hero-kanji" />
         <div className="hero-text">
           <p className="eyebrow ink-load d1">{site.role}</p>
-          <h1 className="ink-load d2">Ένας χώρος για να σταθείς, να καταλάβεις, να προχωρήσεις.</h1>
+          <h1 className="ink-load d2">Εδώ μπορείς να σταθείς, να κατανοήσεις και να επιλέξεις ό,τι σε εξελίσσει.</h1>
         </div>
         <nav aria-label="Από πού θέλεις να ξεκινήσεις" className="paths ink-load d3">
           <Link href="/psychotherapeia" className="path lift">
             <span className="path-label">ΜΟΝΟΠΑΤΙ ΠΡΩΤΟ</span>
-            <span className="path-title">Θέλω να μιλήσω με κάποιον</span>
+            <span className="path-title">Χρειάζομαι έναν χώρο για να ακουστώ</span>
             <span className="path-go">Ψυχοθεραπεία και συμβουλευτική →</span>
           </Link>
           <Link href="/neuropsychologiki-axiologisi" className="path lift">
@@ -68,15 +74,15 @@ export default function Home() {
       <section className="band-alt quiet" aria-label="Μια ανάσα">
         <div className="breath" aria-hidden="true" />
         <p className="statement ink">
-          Ο προορισμός στον οποίο θέλεις να φτάσεις είναι πιο κοντά σου απ&apos; ό,τι φαντάζεσαι.
+          Η ετοιμότητά μας για την επόμενη χρήσιμη αλλαγή μας έρχεται πράττοντας.
         </p>
-        <p className="cue ink">Ανάσανε μαζί με τον κύκλο</p>
+        <p className="cue ink">Κάθε αναπνοή και μία νέα αρχή, μία νέα ευκαιρία.</p>
       </section>
 
       {/* Υπηρεσίες */}
       <section id="services" className="wrap section stack-lg" aria-labelledby="services-title">
         <h2 id="services-title" className="ink">
-          Τι κάνω
+          Υπηρεσίες
         </h2>
         <ServiceTabs />
       </section>
@@ -89,9 +95,9 @@ export default function Home() {
             Ποιος είμαι
           </h2>
           <p className="soft ink">
-            Είμαι ψυχολόγος με γραφείο στη Θεσσαλονίκη. Δουλεύω με ενήλικες, ζευγάρια και οικογένειες, και συνδυάζω την
-            ψυχοθεραπεία με τη νευροψυχολογία: πώς νιώθουμε και σχετιζόμαστε, και πώς λειτουργεί ο εγκέφαλος που τα
-            κάνει όλα αυτά.
+            Είμαι ψυχολόγος ΑΠΘ, με άδεια ασκήσεως επαγγέλματος και έδρα τη Θεσσαλονίκη. Δουλεύω με εφήβους, ενήλικες,
+            ζευγάρια και οικογένειες, και συνδυάζω την ψυχοθεραπεία με τη νευροψυχολογία. Βλέπω τον άνθρωπο σφαιρικά, ως
+            το πιο διαμορφωμένο, διαμορφώσιμο και διαμορφωτικό ον του γνωστού σύμπαντος...
           </p>
           <ul className="lined ink" style={{ fontSize: 16 }}>
             {credentials.map((c) => (
@@ -107,7 +113,7 @@ export default function Home() {
       {/* Πώς ξεκινάμε */}
       <section className="band-deep">
         <div className="wrap section stack-lg" style={{ gap: 64 }}>
-          <h2 className="ink">Πώς ξεκινάμε</h2>
+          <h2 className="ink">Τρία στάδια</h2>
           <ol className="steps">
             {steps.map((s, i) => (
               <li key={s.title} className="ink">
