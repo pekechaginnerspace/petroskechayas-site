@@ -20,7 +20,7 @@ export default function Page() {
       facts={[
         { term: "Συνεδρία", value: "75–90 λεπτά" },
         { term: "Συχνότητα", value: "Ορίζεται μαζί σου" },
-        { term: "Τρόπος", value: "Δια ζώσης ή online" },
+        { term: "Τρόπος", value: "Διά ζώσης ή online" },
         { term: "Προσέγγιση", value: "Συστημική · ACT · MBCT" },
       ]}
       offersTitle="Προσεγγίσεις και εφαρμογές"
