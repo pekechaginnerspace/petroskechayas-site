@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Kanji from "@/components/Kanji";
 import ServiceTabs from "@/components/ServiceTabs";
 import Contact from "@/components/Contact";
@@ -89,7 +90,14 @@ export default function Home() {
 
       {/* Σχετικά */}
       <section id="about" className="wrap section split center" aria-labelledby="about-title">
-        <div className="portrait ink">[ΠΟΡΤΡΑΙΤΟ]</div>
+        <Image
+          src="/petros-kechayas.jpg"
+          alt="Ο Πέτρος Κεχαγιάς"
+          width={1086}
+          height={1448}
+          sizes="(max-width: 700px) 100vw, 400px"
+          className="portrait-img ink"
+        />
         <div className="stack" style={{ maxWidth: 560 }}>
           <h2 id="about-title" className="ink">
             Ποιος είμαι

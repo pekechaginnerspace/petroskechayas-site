@@ -1132,3 +1132,13 @@ p {
 .footer-links a {
   padding: 6px 0;
 }
+
+/* Πορτραίτο */
+.portrait-img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--alt);
+}

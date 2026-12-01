@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Kanji from "@/components/Kanji";
 import Contact from "@/components/Contact";
 
@@ -85,9 +86,16 @@ export default function CvPage() {
         </div>
         <div className="stack" style={{ gap: 32 }}>
           <Kanji char="道" meaning="ΝΤΟ · ΔΡΟΜΟΣ" label="δρόμος" compact />
-          <div className="portrait ink-load d3" style={{ maxWidth: 280, aspectRatio: "4 / 5" }}>
-            [ΠΟΡΤΡΑΙΤΟ]
-          </div>
+          <Image
+            src="/petros-kechayas.jpg"
+            alt="Ο Πέτρος Κεχαγιάς"
+            width={1086}
+            height={1448}
+            sizes="280px"
+            priority
+            className="portrait-img ink-load d3"
+            style={{ maxWidth: 280 }}
+          />
         </div>
       </section>
 
