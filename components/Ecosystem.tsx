@@ -18,7 +18,7 @@ export default function Ecosystem() {
         <div className="stack soft">
           <p className="ink">
             Η ενσυνειδητότητα (mindfulness) βρίσκεται στον πυρήνα της ψυχοθεραπευτικής και εκπαιδευτικής μου προσέγγισης.
-            Πέρα από την εφαρμογή της στις ατομικές συνεδρίες, έχω δημιουργήσει το project Let&apos;s Be Mindful για την
+            Πέρα από την εφαρμογή της στις ατομικές συνεδρίες, έχω δημιουργήσει το project let&apos;s be mindful για την
             προαγωγή της σε ατομικά, κοινωνικά και οργανωσιακά πλαίσια.
           </p>
           <a href={e.href} className="button lift ink" target="_blank" rel="noopener noreferrer" style={{ alignSelf: "flex-start" }}>

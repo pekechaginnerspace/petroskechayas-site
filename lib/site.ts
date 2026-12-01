@@ -13,7 +13,7 @@ export const site = {
   emailHref: "mailto:pekechag@gmail.com",
   address: "Λασκαράτου 24, 54646 (Ντεπώ), Θεσσαλονίκη",
   mapHref: "https://www.google.com/maps/search/?api=1&query=%CE%9B%CE%B1%CF%83%CE%BA%CE%B1%CF%81%CE%AC%CF%84%CE%BF%CF%85+24+%CE%98%CE%B5%CF%83%CF%83%CE%B1%CE%BB%CE%BF%CE%BD%CE%AF%CE%BA%CE%B7",
-  online: "Online συνεδρίες μέσω Skype, Messenger, Viber ή WhatsApp",
+  online: "Online συνεδρίες μέσω Google Meet, Messenger, Viber ή WhatsApp",
   // Σελίδα κράτησης ραντεβού του Google Calendar.
   bookingUrl:
     "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2znmxSQHfOSZSfVN_ah2PbnhHPd5wfCT765qa88VWsgoBALeNV1YvzHCKBINd0xZl2PoKnfOZ6?gv=true",
