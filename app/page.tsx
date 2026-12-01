@@ -128,7 +128,7 @@ export default function Home() {
         </div>
       </section>
 
-      <ReadingSection items={pick(featured.home)} title="Γράφω" />
+      <ReadingSection items={pick(featured.home)} title="Τοποθετήσεις" />
 
       <Ecosystem />
 

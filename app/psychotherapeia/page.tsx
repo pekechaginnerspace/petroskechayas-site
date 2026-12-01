@@ -101,7 +101,7 @@ export default function Page() {
         },
       ]}
       reading={pick(featured.therapy)}
-      contactTitle="Ας κάνουμε το πρώτο βήμα."
+      contactTitle="Η ζωή δεν είναι κάτι που μας συμβαίνει. Η ζωή είναι κάτι που φτιάχνουμε. Ξεκινάμε;"
       contactCta="Κλείσε ραντεβού"
     />
   );

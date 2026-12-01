@@ -17,9 +17,9 @@ export default function Ecosystem() {
         </div>
         <div className="stack soft">
           <p className="ink">
-            Η δουλειά μου στο γραφείο συνεχίζεται στο let&apos;s be mindful: ένα οικοσύστημα για την ψυχική, νοητική και
-            κοινωνική υγεία, με εφαρμογές ενσυνειδητότητας, podcast καθοδηγούμενων διαλογισμών και εκπαίδευση για
-            ειδικούς ψυχικής υγείας.
+            Η ενσυνειδητότητα (mindfulness) βρίσκεται στον πυρήνα της ψυχοθεραπευτικής και εκπαιδευτικής μου προσέγγισης.
+            Πέρα από την εφαρμογή της στις ατομικές συνεδρίες, έχω δημιουργήσει το project Let&apos;s Be Mindful για την
+            προαγωγή της σε ατομικά, κοινωνικά και οργανωσιακά πλαίσια.
           </p>
           <a href={e.href} className="button lift ink" target="_blank" rel="noopener noreferrer" style={{ alignSelf: "flex-start" }}>
             Επισκέψου το letsbemindful.gr

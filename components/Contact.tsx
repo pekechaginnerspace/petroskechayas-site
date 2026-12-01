@@ -3,7 +3,7 @@ import { bookingExternal, bookingHref, site } from "@/lib/site";
 
 // Κλείσιμο κάθε σελίδας: το enso ολοκληρώνεται και καλεί σε επικοινωνία.
 export default function Contact({
-  title = "Ας κάνουμε το πρώτο βήμα.",
+  title = "Η ζωή δεν είναι κάτι που μας συμβαίνει. Η ζωή είναι κάτι που φτιάχνουμε. Ξεκινάμε;",
   cta = "Κλείσε ραντεβού",
   id = "contact",
   showMeaning = false,
