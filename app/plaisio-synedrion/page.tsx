@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Contact from "@/components/Contact";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Πλαίσιο συνεδριών",
-  description: "Απόρρητο, διάρκεια, συχνότητα, κόστος και πολιτική ακύρωσης των συνεδριών.",
-  alternates: { canonical: "/plaisio-synedrion" },
-};
+  description:
+    "Απόρρητο, διάρκεια και συχνότητα συνεδριών, τρόποι πληρωμής και πολιτική ακυρώσεων για την ψυχοθεραπεία και τη συμβουλευτική.",
+  path: "/plaisio-synedrion",
+});
 
 export default function FrameworkPage() {
   return (

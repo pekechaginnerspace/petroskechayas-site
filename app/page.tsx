@@ -6,7 +6,17 @@ import Contact from "@/components/Contact";
 import Ecosystem from "@/components/Ecosystem";
 import ReadingSection from "@/components/ReadingSection";
 import { featured, pick } from "@/lib/articles";
+import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
+import { pageMeta, practice } from "@/lib/seo";
+
+export const metadata: Metadata = pageMeta({
+  title: "Πέτρος Κεχαγιάς · Ψυχολόγος, Ψυχοθεραπευτής στη Θεσσαλονίκη",
+  description: site.description,
+  path: "/",
+  absoluteTitle: true,
+});
 
 const steps = [
   { title: "Η πρώτη επαφή", text: "Στην πρώτη συνεδρία θα κατανοήσουμε τι χρειάζεσαι." },
@@ -28,27 +38,10 @@ const credentials = [
   "Εκπαιδευτής Συστημικής Ψυχοθεραπείας, ACT και Mindfulness · Επόπτης ψυχοθεραπευτών",
 ];
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Psychologist",
-  name: site.name,
-  url: site.url,
-  telephone: "+306973424100",
-  email: site.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Λασκαράτου 24",
-    postalCode: "54646",
-    addressLocality: "Θεσσαλονίκη",
-    addressCountry: "GR",
-  },
-  sameAs: site.socials.map((s) => s.href),
-};
-
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd nodes={[practice]} />
 
       {/* Hero με δύο μονοπάτια */}
       <section className="wrap hero">

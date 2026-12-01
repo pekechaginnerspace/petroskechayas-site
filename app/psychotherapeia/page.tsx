@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ServicePage from "@/components/ServicePage";
+import { pageMeta } from "@/lib/seo";
 import { featured, pick } from "@/lib/articles";
 
-export const metadata: Metadata = {
-  title: "Ψυχοθεραπεία και συμβουλευτική",
+export const metadata: Metadata = pageMeta({
+  title: "Ψυχοθεραπεία & συμβουλευτική στη Θεσσαλονίκη",
   description:
-    "Ατομική ψυχοθεραπεία, θεραπεία ζεύγους, συμβουλευτική και προσωπική ανάπτυξη στη Θεσσαλονίκη και online, με βάση τη Συστημική Θεραπεία, την ACT, τη Θεραπεία Εστιασμένη στις Λύσεις και το mindfulness.",
-  alternates: { canonical: "/psychotherapeia" },
-};
+    "Ατομική ψυχοθεραπεία, θεραπεία ζεύγους και συμβουλευτική στη Θεσσαλονίκη ή online, με Συστημική Θεραπεία, ACT, mindfulness και MBCT.",
+  path: "/psychotherapeia",
+  image: "/og/psychotherapeia.jpg",
+});
 
 export default function Page() {
   return (
     <ServicePage
+      url="/psychotherapeia"
+      serviceTypes={["Ψυχοθεραπεία", "Θεραπεία ζεύγους", "Συμβουλευτική", "Προσωπική ανάπτυξη"]}
       path="Μονοπάτι πρώτο"
       title="Ψυχοθεραπεία και συμβουλευτική"
       intro="Ένας χώρος για να αντιμετωπίσεις δυσκολίες που βαραίνουν εσένα ή τις σχέσεις σου: σκέψεις, συναισθήματα, αντιδράσεις και συμπεριφορές που εμφανίστηκαν πρόσφατα ή επαναλαμβάνονται χρόνια."
@@ -87,6 +91,8 @@ export default function Page() {
         },
         {
           q: "Τι ισχύει αν χρειαστεί να ακυρώσω;",
+          aText:
+            "Ακύρωση έως 2 μέρες πριν δεν χρεώνεται. Οι λεπτομέρειες για ακυρώσεις της προηγούμενης ή της ίδιας μέρας βρίσκονται στο πλαίσιο των συνεδριών.",
           a: (
             <>
               Ακύρωση έως 2 μέρες πριν δεν χρεώνεται. Οι λεπτομέρειες για ακυρώσεις της προηγούμενης ή της ίδιας μέρας

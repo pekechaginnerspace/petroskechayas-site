@@ -47,3 +47,9 @@ npm run dev
 - Παλέτα «Ινδικό» με κόκκινο της σφραγίδας (μεταβλητές στην αρχή του `app/globals.css`).
 - Γραμματοσειρές: Literata (τίτλοι), Commissioner (κείμενο), Yuji Boku (καλλιγραφία).
 - Κίνηση: μελάνι που απλώνεται, enso που ζωγραφίζεται, κύκλος που αναπνέει, πινελιά στο hover. Όλα σβήνουν όταν η συσκευή έχει «μειωμένη κίνηση».
+
+## SEO
+
+- Τίτλοι, περιγραφές, canonical, Open Graph και Twitter ορίζονται με το `pageMeta()` στο `lib/seo.ts`.
+- Δομημένα δεδομένα (schema.org): WebSite, Person, Psychologist/MedicalBusiness, Service, FAQPage, Article, ProfilePage, BreadcrumbList.
+- Εικόνες κοινοποίησης (1200×630) στο `public/og/`. Αν αλλάξουν τίτλοι άρθρων ή η φωτογραφία, ξαναφτιάξ' τες με `node scripts/og.mjs`.

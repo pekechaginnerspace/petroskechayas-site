@@ -2,18 +2,23 @@ import Link from "next/link";
 import Kanji from "./Kanji";
 import Contact from "./Contact";
 import ReadingSection from "./ReadingSection";
+import JsonLd from "./JsonLd";
 import type { Article } from "@/lib/articles";
+import { breadcrumbs, faqPage, ids } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 type Fact = { term: string; value: string };
 type Cell = { title: string; text?: string };
 type Step = { title: string; text: string };
-type Faq = { q: string; a: React.ReactNode };
+type Faq = { q: string; a: React.ReactNode; aText?: string };
 type Offer = { title: string; text: string; note?: string };
 
 const NUMS = ["一", "二", "三", "四", "五", "六"];
 
 // Κοινή φόρμα για κάθε σελίδα υπηρεσίας.
 export default function ServicePage(props: {
+  url: string;
+  serviceTypes: string[];
   path: string;
   title: string;
   intro: string;
@@ -34,8 +39,40 @@ export default function ServicePage(props: {
   contactTitle: string;
   contactCta: string;
 }) {
+  const pageUrl = `${site.url}${props.url}`;
+  const faqForSchema = props.faq
+    .map((f) => ({ q: f.q, a: typeof f.a === "string" ? f.a : (f.aText ?? "") }))
+    .filter((f) => f.a && !f.a.startsWith("["));
   return (
     <>
+      <JsonLd
+        nodes={[
+          {
+            "@type": "Service",
+            "@id": `${pageUrl}#service`,
+            name: props.title,
+            description: props.intro,
+            url: pageUrl,
+            serviceType: props.serviceTypes,
+            provider: { "@id": ids.practice },
+            areaServed: { "@type": "City", name: "Θεσσαλονίκη" },
+            availableLanguage: "el",
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: props.offersTitle,
+              itemListElement: props.offers.map((o) => ({
+                "@type": "Offer",
+                itemOffered: { "@type": "Service", name: o.title, description: o.text },
+              })),
+            },
+          },
+          faqPage(faqForSchema),
+          breadcrumbs([
+            { name: "Αρχική", path: "/" },
+            { name: props.title, path: props.url },
+          ]),
+        ]}
+      />
       <section className="wrap section split end" style={{ paddingTop: "clamp(48px, 7vw, 96px)" }}>
         <div className="stack" style={{ gap: 28 }}>
           <Link href="/" className="brush muted ink-load d1" style={{ alignSelf: "flex-start", fontSize: 15 }}>

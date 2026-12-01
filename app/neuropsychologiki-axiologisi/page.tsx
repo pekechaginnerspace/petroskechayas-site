@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
 import ServicePage from "@/components/ServicePage";
+import { pageMeta } from "@/lib/seo";
 import { featured, pick } from "@/lib/articles";
 
-export const metadata: Metadata = {
-  title: "Νευροψυχολογική αξιολόγηση",
+export const metadata: Metadata = pageMeta({
+  title: "Νευροψυχολογική αξιολόγηση στη Θεσσαλονίκη",
   description:
-    "Νευροψυχολογική, μαθησιακή αξιολόγηση και αξιολόγηση νοημοσύνης, διερεύνηση ΔΕΠΥ ενηλίκων, γνωστική αποκατάσταση και διαχείριση άνοιας στη Θεσσαλονίκη.",
-  alternates: { canonical: "/neuropsychologiki-axiologisi" },
-};
+    "Νευροψυχολογική και μαθησιακή αξιολόγηση, αξιολόγηση νοημοσύνης, διερεύνηση ΔΕΠΥ ενηλίκων και διαχείριση άνοιας στη Θεσσαλονίκη, με γραπτή έκθεση.",
+  path: "/neuropsychologiki-axiologisi",
+  image: "/og/neuropsychologiki-axiologisi.jpg",
+});
 
 export default function Page() {
   return (
     <ServicePage
+      url="/neuropsychologiki-axiologisi"
+      serviceTypes={["Νευροψυχολογική αξιολόγηση", "Μαθησιακή αξιολόγηση", "Αξιολόγηση νοημοσύνης", "Διερεύνηση ΔΕΠΥ ενηλίκων", "Διαχείριση άνοιας", "Γνωστική αποκατάσταση"]}
       path="Μονοπάτι δεύτερο"
       title="Νευροψυχολογική αξιολόγηση"
       intro="Μια δομημένη διαδικασία με σταθμισμένες ψυχομετρικές δοκιμασίες, που δίνει μια καθαρή εικόνα για τη μνήμη, την προσοχή κι άλλες εγκεφαλικές λειτουργίες, καθώς και το τι σημαίνουν αυτές στην καθημερινότητά σου."

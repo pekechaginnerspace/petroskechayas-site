@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Kanji from "@/components/Kanji";
 import Contact from "@/components/Contact";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbs, ids, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Βιογραφικό",
   description:
-    "Ψυχολόγος Α.Π.Θ., MSc Γνωστικής Ψυχολογίας και Νευροψυχολογίας, Υποψήφιος Διδάκτωρ Ιατρικής Α.Π.Θ. Εκπαιδευτής Συστημικής Ψυχοθεραπείας, ACT και Mindfulness, επόπτης ψυχοθεραπευτών.",
-  alternates: { canonical: "/viografiko" },
-};
+    "Πέτρος Κεχαγιάς: MSc Ψυχολόγος, Νευροψυχολόγος, Ψυχοθεραπευτής, Εκπαιδευτής & Επόπτης. Σπουδές, κλινική πράξη, εκπαίδευση και έρευνα.",
+  path: "/viografiko",
+  image: "/og/viografiko.jpg",
+  type: "profile",
+});
 
 const groups: { title: string; items: string[] }[] = [
   {
@@ -76,6 +80,22 @@ const groups: { title: string; items: string[] }[] = [
 export default function CvPage() {
   return (
     <>
+      <JsonLd
+        nodes={[
+          {
+            "@type": "ProfilePage",
+            "@id": "https://petroskechayas.gr/viografiko#page",
+            url: "https://petroskechayas.gr/viografiko",
+            name: "Βιογραφικό · Πέτρος Κεχαγιάς",
+            inLanguage: "el",
+            mainEntity: { "@id": ids.person },
+          },
+          breadcrumbs([
+            { name: "Αρχική", path: "/" },
+            { name: "Βιογραφικό", path: "/viografiko" },
+          ]),
+        ]}
+      />
       <section className="wrap section split end" style={{ paddingTop: "clamp(48px, 7vw, 96px)" }}>
         <div className="stack" style={{ gap: 28 }}>
           <p className="eyebrow ink-load d1">Βιογραφικό</p>

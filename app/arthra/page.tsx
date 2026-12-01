@@ -3,13 +3,15 @@ import Link from "next/link";
 import ArticleList from "@/components/ArticleList";
 import Kanji from "@/components/Kanji";
 import { articles, categories, podcasts, videos } from "@/lib/articles";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Άρθρα ψυχικής υγείας",
   description:
-    "Άρθρα για το άγχος, την κατάθλιψη, την οικογένεια, την τρίτη ηλικία και την άνοια, την ανάπτυξη των παιδιών και την ψυχολογική ασφάλεια στο διαδίκτυο.",
-  alternates: { canonical: "/arthra" },
-};
+    "Άρθρα για το άγχος, την κατάθλιψη, την οικογένεια, την άνοια, την ανάπτυξη των παιδιών και την ψυχολογική ασφάλεια στο διαδίκτυο.",
+  path: "/arthra",
+  image: "/og/arthra.jpg",
+});
 
 export default function ArticlesPage() {
   return (
