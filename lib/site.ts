@@ -27,6 +27,7 @@ export const site = {
     href: "https://www.letsbemindful.gr",
     tagline: "Στο εδώ. Στο τώρα. Στο μετά.",
   },
+  newsletterUrl: "https://www.mindgarden.gr/newsletter",
 };
 
 export const bookingHref = site.bookingUrl || "/#contact";

@@ -54,6 +54,15 @@ export default function Contact({
           <span>{site.online}</span>
         </div>
       </div>
+      <div className="contact-newsletter">
+        <span className="contact-label">Newsletter</span>
+        <p className="soft">
+          Προσκλήσεις σε εργαστήρια, ψυχοεκπαιδευτικό υλικό και νέα από το {site.ecosystem.name}, στο email σου.
+        </p>
+        <a className="button-ghost lift" href={site.newsletterUrl} target="_blank" rel="noopener noreferrer">
+          Γράψου στο newsletter
+        </a>
+      </div>
       <Link href="/plaisio-synedrion" className="brush link-accent" style={{ alignSelf: "center", fontSize: 16 }}>
         Διάβασε το πλαίσιο των συνεδριών →
       </Link>
