@@ -1167,3 +1167,7 @@ p {
   background: var(--accent);
   color: var(--on-accent);
 }
+
+.contact h2[tabindex="-1"]:focus {
+  outline: none;
+}
