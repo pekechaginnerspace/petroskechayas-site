@@ -58,10 +58,15 @@ export default function Header() {
 }
 
 function jumpTo(target: HTMLElement) {
-  target.scrollIntoView({ behavior: "instant" as ScrollBehavior, block: "start" });
-  const heading = target.querySelector<HTMLElement>("h2");
-  if (heading) {
-    heading.setAttribute("tabindex", "-1");
-    heading.focus({ preventScroll: true });
+  // Στόχος: να φαίνονται ο τίτλος και το κουμπί «Κλείσε ραντεβού» μαζί.
+  const heading = target.querySelector<HTMLElement>("h2") ?? target;
+  const button = target.querySelector<HTMLElement>(".button");
+  let y = heading.getBoundingClientRect().top + window.scrollY - 48;
+  if (button) {
+    const buttonBottom = button.getBoundingClientRect().bottom + window.scrollY;
+    if (buttonBottom - y > window.innerHeight - 32) y = buttonBottom - window.innerHeight + 32;
   }
+  window.scrollTo({ top: Math.max(0, y), behavior: "instant" as ScrollBehavior });
+  heading.setAttribute("tabindex", "-1");
+  heading.focus({ preventScroll: true });
 }
